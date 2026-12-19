@@ -22,7 +22,7 @@ if not BOT_TOKEN:
 DAILY_CHANNEL_ID = 1329895128973709486
 
 BASE_URL = (
-    "https://github.com/sasoriririi/STEP-bot/blob/main/"
+    "https://github.com/cosmoo-the-cow/step-bot/blob/main/"
     "question_images/{X}-S{Y}-Q{Z}.png?raw=true"
 )
 
@@ -49,7 +49,7 @@ http_session: aiohttp.ClientSession | None = None
 def valid_X_values():
     xs = ["Spec"]
     xs += [f"{i:02d}" for i in range(87, 100)]
-    xs += [f"{i:02d}" for i in range(0, 19)]
+    xs += [f"{i:02d}" for i in range(0, 26)]
     return xs
 
 def format_label(X: str, Y: str, Z: int) -> str:
@@ -57,7 +57,7 @@ def format_label(X: str, Y: str, Z: int) -> str:
         year = "Specimen"
     else:
         n = int(X)
-        year = f"20{X}" if n <= 18 else f"19{X}"
+        year = f"19{X}" if n >= 87 else f"20{X}"
 
     return f"STEP {Y} {year}, Question {Z}"
 
