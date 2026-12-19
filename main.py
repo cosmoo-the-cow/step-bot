@@ -118,9 +118,11 @@ async def step(ctx, *, arg: str | None = None):
         return
 
     try:
-        X, sY, qZ = arg.split("-")
-        Y = sY[1:]
-        Z = int(qZ[1:])
+        X, sY, qZ = (p.strip() for p in arg.split("-"))
+        if X.lower() == "spec":
+            X = "Spec"
+        Y = sY[1:] if sY[:1].upper() == "S" else sY
+        Z = int(qZ[1:] if qZ[:1].upper() == "Q" else qZ)
     except Exception:
         await ctx.send("Invalid format. Use `!step XX-SY-QZ`.")
         return
