@@ -49,7 +49,7 @@ http_session: aiohttp.ClientSession | None = None
 def valid_X_values():
     xs = ["Spec"]
     xs += [f"{i:02d}" for i in range(87, 100)]
-    xs += [f"{i:02d}" for i in range(0, 26)]
+    xs += [f"{i:02d}" for i in range(0, 27)]
     return xs
 
 def format_label(X: str, Y: str, Z: int) -> str:
