@@ -1,10 +1,9 @@
 import os
 import random
-import datetime
 import asyncio
 
 import discord
-from discord.ext import commands, tasks
+from discord.ext import commands
 import aiohttp
 from aiohttp import web
 
@@ -19,14 +18,10 @@ if not BOT_TOKEN:
         "Add it to your deployment environment."
     )
 
-DAILY_CHANNEL_ID = 1329895128973709486
-
 BASE_URL = (
     "https://github.com/cosmoo-the-cow/step-bot/blob/main/"
     "question_images/{X}-S{Y}-Q{Z}.png?raw=true"
 )
-
-TIMEZONE = datetime.timezone.utc  # change if needed
 
 # Colour used for all embeds (any hex value, e.g. 0xFFFFFF = white)
 EMBED_COLOR = discord.Color.from_rgb(255, 255, 255)
@@ -141,25 +136,6 @@ async def step(ctx, *, arg: str | None = None):
     await ctx.send(embed=embed)
 
 # =====================
-# DAILY QUESTION TASK
-# =====================
-
-@tasks.loop(time=datetime.time(hour=12, tzinfo=TIMEZONE))
-async def daily_step():
-    channel = bot.get_channel(DAILY_CHANNEL_ID)
-    if channel is None:
-        return
-
-    try:
-        X, Y, Z, url = await random_question(include_step1=False)
-    except RuntimeError:
-        return
-
-    embed = discord.Embed(title=format_label(X, Y, Z), colour=EMBED_COLOR)
-    embed.set_image(url=url)
-    await channel.send(embed=embed)
-
-# =====================
 # HTTP SERVER (RENDER)
 # =====================
 
@@ -186,9 +162,6 @@ async def on_ready():
     global http_session
     if http_session is None:
         http_session = aiohttp.ClientSession()
-
-    if not daily_step.is_running():
-        daily_step.start()
 
     await start_web_server()
 
