@@ -79,7 +79,7 @@ async def random_question(include_step1: bool = False):
         if await image_exists(url):
             return X, Y, Z, url
 
-    raise RuntimeError("Unable to find a valid STEP question.")
+    raise RuntimeError("unable to find a valid STEP question.")
 
 # =====================
 # COMMANDS
@@ -93,7 +93,7 @@ async def step(ctx, *, arg: str | None = None):
             "`!step XX-SY-QZ` — show a specific question\n"
             "`!step random` — random STEP 2 or 3 question\n"
             "`!step help` — show this message\n\n"
-            "Examples:\n"
+            "examples:\n"
             "`!step 97-S2-Q1`\n"
             "`!step Spec-S1-Q4`\n\n"
         )
@@ -119,16 +119,16 @@ async def step(ctx, *, arg: str | None = None):
         Y = sY[1:] if sY[:1].upper() == "S" else sY
         Z = int(qZ[1:] if qZ[:1].upper() == "Q" else qZ)
     except Exception:
-        await ctx.send("Invalid format. Use `!step XX-SY-QZ`.")
+        await ctx.send("invalid format. Use `!step XX-SY-QZ`.")
         return
 
     if X not in valid_X_values() or Y not in {"1", "2", "3"} or not (1 <= Z <= 16):
-        await ctx.send("Invalid STEP question reference.")
+        await ctx.send("invalid STEP question reference.")
         return
 
     url = BASE_URL.format(X=X, Y=Y, Z=Z)
     if not await image_exists(url):
-        await ctx.send("That STEP question could not be found.")
+        await ctx.send("that STEP question could not be found.")
         return
 
     embed = discord.Embed(title=format_label(X, Y, Z), colour=EMBED_COLOR)
@@ -165,15 +165,15 @@ async def on_ready():
 
     await start_web_server()
 
-    print(f"Logged in as {bot.user}")
+    print(f"logged in as {bot.user}")
 
 @bot.event
 async def on_disconnect():
-    print("Bot disconnected.")
+    print("bot disconnected.")
 
 @bot.event
 async def on_resumed():
-    print("Bot resumed.")
+    print("bot resumed.")
 
 @bot.event
 async def close():
